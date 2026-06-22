@@ -1,0 +1,33 @@
+[project]
+name = "ai-data-analyst"
+version = "0.1.0"
+description = "Governed AI Data Analyst demo for Kaggle Vibe Coding Agents Capstone"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+api = [
+  "fastapi==0.115.13",
+  "uvicorn==0.34.3"
+]
+dev = [
+  "pytest==8.4.1",
+  "ruff==0.12.0",
+  "mypy==1.16.1"
+]
+
+[project.scripts]
+ai-data-analyst = "ai_data_analyst.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true

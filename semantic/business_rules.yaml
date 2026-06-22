@@ -1,0 +1,1 @@
+{"business_rules": {"default_exclude_tests": "is_test = 0", "causality": "Do not state causal proof without causal design."}}

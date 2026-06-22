@@ -1,0 +1,10 @@
+{
+  "data_sources": {
+    "demo.transactions": {
+      "type": "csv",
+      "path": "fixtures/demo/transactions.csv",
+      "mode": "read_only",
+      "description": "Synthetic demo transaction-level data"
+    }
+  }
+}

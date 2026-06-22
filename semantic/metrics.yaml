@@ -1,0 +1,67 @@
+﻿{
+  "metrics": {
+    "revenue": {
+      "title": "Выручка",
+      "description": "Recognized revenue from issued transactions",
+      "source": "demo.transactions",
+      "aggregation": "sum",
+      "expression": "revenue",
+      "date_field": "event_date",
+      "supported_dimensions": ["partner", "provider", "product", "channel"],
+      "default_filters": ["is_test = 0"],
+      "grain": "transaction_id",
+      "owner": "finance_analytics",
+      "limitations": ["Demo synthetic data only"],
+      "validation": {"min_value": 0},
+      "synonyms": ["выручка", "выручки", "доход", "дохода", "revenue"]
+    },
+    "issued_count": {
+      "title": "Выдачи",
+      "description": "Count of issued transactions",
+      "source": "demo.transactions",
+      "aggregation": "count_if",
+      "expression": "status = 'issued'",
+      "date_field": "event_date",
+      "supported_dimensions": ["partner", "provider", "product", "channel"],
+      "default_filters": ["is_test = 0"],
+      "grain": "transaction_id",
+      "owner": "product_analytics",
+      "limitations": ["Demo synthetic data only"],
+      "validation": {"min_value": 0},
+      "synonyms": ["выдачи", "выдач", "выдано", "issued", "loans"]
+    },
+    "approval_rate": {
+      "title": "Конверсия в одобрение",
+      "description": "Approved applications divided by submitted applications",
+      "source": "demo.transactions",
+      "aggregation": "ratio",
+      "numerator": {"expression": "approved"},
+      "denominator": {"expression": "submitted"},
+      "zero_denominator": null,
+      "date_field": "event_date",
+      "supported_dimensions": ["partner", "provider", "product", "channel"],
+      "default_filters": ["is_test = 0"],
+      "grain": "transaction_id",
+      "owner": "risk_analytics",
+      "limitations": ["Demo synthetic data only"],
+      "validation": {"min_value": 0, "max_value": 1},
+      "synonyms": ["конверсия", "конверсии", "одобрение", "одобрения", "approval", "approval rate"]
+    },
+    "margin": {
+      "title": "Маржинальность",
+      "description": "Revenue minus costs and refunds",
+      "source": "demo.transactions",
+      "aggregation": "sum_expression",
+      "expression": "revenue - cost - refund",
+      "date_field": "event_date",
+      "supported_dimensions": ["partner", "provider", "product", "channel"],
+      "default_filters": ["is_test = 0"],
+      "grain": "transaction_id",
+      "owner": "finance_analytics",
+      "limitations": ["Demo synthetic data only"],
+      "validation": {},
+      "synonyms": ["маржа", "маржи", "маржинальность", "маржинальности", "margin", "profit"]
+    }
+  }
+}
+

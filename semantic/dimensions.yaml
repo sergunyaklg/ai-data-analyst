@@ -1,0 +1,9 @@
+{
+  "dimensions": {
+    "partner": {"title": "Партнёр", "field": "partner", "synonyms": ["партнёр", "партнер", "partner"]},
+    "provider": {"title": "Провайдер", "field": "provider", "synonyms": ["провайдер", "provider"]},
+    "product": {"title": "Продукт", "field": "product", "synonyms": ["продукт", "product"]},
+    "channel": {"title": "Канал", "field": "channel", "synonyms": ["канал", "channel"]},
+    "month": {"title": "Месяц", "field": "event_date", "expression": "month", "synonyms": ["месяц", "month"]}
+  }
+}
